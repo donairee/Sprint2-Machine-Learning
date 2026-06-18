@@ -1,0 +1,41 @@
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Configurando semente aleatória
+np.random.seed(42)
+n_amostras = 300
+
+# 1. Simulando as variáveis (Features) do problema da SOMPO
+inclinacao_terreno = np.random.uniform(0, 40, n_amostras)       # Terreno plano ou inclinado (graus)
+distancia_agua = np.random.uniform(0, 120, n_amostras)          # Proximidade de rios/lagos (metros)
+idade_maquina = np.random.randint(1, 15, n_amostras)           # Idade do equipamento
+horas_trabalhadas = np.random.uniform(100, 8000, n_amostras)    # Horas acumuladas de uso
+
+# Variáveis categóricas
+uso_atual = np.random.choice(['Operacao no Campo', 'Transporte em Carreata'], size=n_amostras, p=[0.7, 0.3])
+
+# 2. Criando a lógica para definir o Score de Risco (Risco Baixo, Médio ou Alto)
+risco_score = []
+for i in range(n_amostras):
+    # Condições de Alto Risco: muito inclinado ou colado na água
+    if inclinacao_terreno[i] > 28 or distancia_agua[i] < 15:
+        risco_score.append('Risco Alto')
+    # Condições de Médio Risco: inclinação moderada ou máquina muito velha
+    elif inclinacao_terreno[i] > 15 or idade_maquina[i] > 10 or horas_trabalhadas[i] > 5000:
+        risco_score.append('Risco Medio')
+    else:
+        risco_score.append('Risco Baixo')
+
+df_sompo = pd.DataFrame({
+    'inclinacao_terreno_graus': inclinacao_terreno,
+    'distancia_agua_metros': distancia_agua,
+    'idade_maquina_anos': idade_maquina,
+    'horas_trabalhadas': horas_trabalhadas,
+    'uso_atual': uso_atual,
+    'score_risco_alvo': risco_score
+})
+
+print("Dataset da SOMPO criado com sucesso!")
+df_sompo.head()
